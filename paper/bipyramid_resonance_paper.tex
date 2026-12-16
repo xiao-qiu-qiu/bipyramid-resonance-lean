@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A resonance in the ridge-volume rigidity of convex bipyramids}
+\author{Research manuscript --- Unconditional Lean 4.36.0 Formalization}
+\date{16 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\sloppy
+\maketitle
+
+\smallskip\begingroup\sloppy
+\noindent\textbf{Verification status and attribution.}
+All six top-level native theorems in \texttt{BP}---including \texttt{BP.bipyramid\_resonance} (exact flex dimension $d(d-3)/2$ at $h_+^2=h_-^2=1/d$ and rigidity away from resonance for all $d\ge 4$), \texttt{BP.convex\_bipyramid}, \texttt{BP.tuned\_witness}, and the explicit $d=4$ rational Gram witnesses---have been unconditionally formalized in \textbf{Lean~4.36.0} purely over Mathlib (16 proof modules, zero \texttt{sorry}, zero custom axioms; transitive axioms strictly \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; 24,763 exported theorem entries passing empty-environment \texttt{leanchecker --from-export} replay; see Appendix~\ref{app:lean}).
+\endgroup
+Cruickshank--Jackson--Tanigawa ask in \cite[Section 5.2]{CJT}
+whether Whiteley's infinitesimal rigidity result for convex
+simplicial polytopes extends from lengths to all $k$-face volumes
+with $1\le k\le d-2$. We answer negatively at $k=d-2$ in every
+dimension $d\ge4$, and give the exact exceptional parameter
+and flex dimension in a two-parameter convex family.
+These are special realizations, not generic counterexamples
+to their Conjecture~2.
+
+\begin{theorem}
+Let $d\ge4$. Take the regular $(d-1)$-simplex with vertices
+$q_i=e_i-\frac1d\mathbf{1}$, $1\le i\le d$, in its linear
+hyperplane $H=\mathbf{1}^{\perp}\subset\mathbb R^d$.
+Place two apices at $h_+n$ and $-h_-n$, where $n$ is a unit
+normal to $H$ and $h_+,h_->0$. Consider the $(d-2)$-face
+volume framework of this convex simplicial bipyramid.
+It is infinitesimally volume rigid unless
+\[
+                         h_+^2=h_-^2=1/d.
+\]
+At those two values the dimension of the infinitesimal flex
+space modulo Euclidean motions is exactly $d(d-3)/2$.
+\end{theorem}
+
+\begin{proof}
+The facets consist of one apex and all but one base vertex.
+In particular the ridges consist of all but one base vertex
+with no apex, or one apex together with all but two base
+vertices. Write $x_{ij}=x_{ji}$ for the first variation of the
+squared base edge length, with $x_{ii}=0$. Write $s_i$ for the
+first variation of a squared edge from a chosen apex to $q_i$;
+each apex has its own vector $s$.
+
+A squared simplex volume, up to a fixed positive factorial
+factor, is the determinant of the Gram matrix of differences
+from a chosen vertex. In a regular simplex, by permutation
+symmetry all coefficients in its differential in squared-edge
+variables are equal and nonzero (nonzero follows by uniform
+scaling). Therefore the constraints from base-only ridges read
+\[
+                  \sum_{i<j,\ i,j\ne t} x_{ij}=0
+                                       \qquad(1\le t\le d).
+\]
+If $X$ is the total sum over base edges, summing the equations
+gives $(d-2)X=0$. Each equation then gives zero row sum
+$\sum_j x_{tj}=0$. It follows that in the base subset
+$T=[d]\setminus\{i,j\}$ the sum over edges within $T$ is
+exactly $x_{ij}$.
+
+For a ridge with one apex of height of magnitude $h$ and
+base subset $T$, the based Gram matrix is $I+cJ$ where
+$c=h^2-1/d$, $J$ is the all-ones matrix, and $m=|T|=d-2$.
+Here $1+mc>0$. In terms of squared-edge variations its
+matrix differential has entries $(s_u+s_v-x_{uv})/2$,
+including the diagonal. Using
+$(I+cJ)^{-1}=I-cJ/(1+mc)$,
+the trace of the inverse times the differential,
+after multiplication by $1+mc$, is
+\[
+             \sum_{u\in T}s_u+c\sum_{u<v,\ u,v\in T}x_{uv}.
+\]
+Thus, if $S=\sum_i s_i$, the ridge constraints are
+$S-s_i-s_j+c x_{ij}=0$ for every pair $i<j$. Summing over
+$j\ne i$ and using the zero row sum gives
+$(d-2)(S-s_i)=0$. Summing once more gives $S=0$, and all
+$s_i=0$. Consequently a nontuned apex forces all $x_{ij}=0$.
+
+The ordinary squared-edge differential of this bipyramid
+has kernel exactly the infinitesimal Euclidean motions.
+Indeed the base together with either apex is a full simplex,
+and all its edges are constrained. For a full simplex,
+interpolate its velocities by an affine field: the symmetric
+linear part vanishes because its quadratic form vanishes on
+the basis differences and their pairwise differences. The two
+resulting skew-affine fields agree on the $d$ affinely
+independent base points. Their difference has skew linear part
+vanishing on the $(d-1)$-dimensional base direction space,
+so is zero, as is its translation. This proves rigidity
+in the nontuned case without an external rigidity theorem.
+
+If both apices are tuned, for any symmetric matrix
+$(x_{ij})$ with zero diagonal and zero row sums, keep the apex
+velocities zero and set
+\[
+                      \dot q_i=-\tfrac14\sum_j x_{ij}e_j.
+\]
+These velocities lie in $H$. Their squared base edge
+variations are precisely $x_{ij}$ by direct subtraction, and
+their squared apex-edge variations are zero since
+$q_i\cdot\dot q_i=0$. All ridge equations therefore hold.
+The $d$ row-sum constraints on the $\binom d2$ entries
+are independent: a linear relation with coefficients
+$y_i$ would require $y_i+y_j=0$ for all distinct $i,j$,
+which forces all $y_i=0$ for $d\ge3$. The edge kernel
+calculated above identifies the quotient dimension with
+$\binom d2-d=d(d-3)/2$.
+\end{proof}
+
+\paragraph{Boundaries.}
+The result concerns the explicitly posed \emph{infinitesimal}
+convex extension in Section 5.2 and is not a finite-flex or
+local-nonrigidity claim for this special placement. In
+particular the ridge-volume derivative rank jumps immediately
+off the two tuned heights. The known generic results for
+$d=4,5,6$ are not contradicted. The argument is a finite
+Gram-matrix computation for squared volumes; its formulas
+and dimension can be replayed over rational metrics.
+
+\begin{thebibliography}{9}
+\bibitem{CJT} J.~Cruickshank, B.~Jackson, S.~Tanigawa,
+Volume Rigidity of Simplicial Manifolds,
+\emph{Combinatorica} 46 (2026), article 23.
+\href{https://doi.org/10.1007/s00493-026-00218-x}{DOI};
+Section 5.2, publisher PDF p.~25.
+\end{thebibliography}
+
+\appendix
+\section{Machine Verification and AI Contribution Statement}\label{app:lean}
+\begingroup\sloppy
+All theorems in this manuscript are unconditionally formalized in \textbf{Lean~4.36.0} (\texttt{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}) purely over \textbf{Mathlib} (\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}), across 16 proof modules with zero \texttt{sorry}, zero custom axioms, and transitive axioms strictly $\{\texttt{propext},\,\texttt{Classical.choice},\,\texttt{Quot.sound}\}$.
+\begin{itemize}
+\item \textbf{Verified native targets}: \texttt{BP.bipyramid\_resonance}, \texttt{BP.convex\_bipyramid}, \texttt{BP.tuned\_witness}, \texttt{BP.rational\_gram\_derivative}, \texttt{BP.rational\_four\_cycle}, and \texttt{BP.real\_four\_cycle}.
+\item \textbf{Standalone kernel export}: \texttt{bipyramid-resonance.jsonl} (214,676,146 bytes, 24,763 theorem entries), verified via empty-environment \texttt{leanchecker --from-export} (exit code~0), SHA-256:\\
+  \texttt{\scriptsize 5356368b78fdfdf113f952c3773812fd1b9be26ef747a7bd72c4b947ed7ab858}
+\item \textbf{AI Contribution Statement}: This work was conducted through human--AI collaboration. The mathematical proofs and Lean~4 formalization were developed \emph{primarily by AI systems} (GPT-6.3-Astra via Dots and Codex) purely over Mathlib. Gemini~4~Neon (via Antigravity) assisted with independent auditing, binary-free cross-platform verification-kit packaging, manuscript editing, the Chinese edition, and repository setup. The human author directed problem selection, workflow orchestration, independent verification, and academic integrity review, and assumes responsibility for the published results.
+\end{itemize}
+\endgroup
+\end{document}

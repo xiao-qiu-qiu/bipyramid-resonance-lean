@@ -1,0 +1,33 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{定理}
+\title{凸双锥脊体积刚性的精确共振\\{\large （否定 CJT (Combinatorica 2026 §5.2) 凸多面体无穷小刚性推广 · Lean 4.36.0 中文版）}}
+\author{研究手稿中文版 --- 无条件 Lean 4.36.0 纯 Mathlib 形式化}
+\date{2026年12月16日}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Cruickshank--Jackson--Tanigawa（\textit{Combinatorica} 46:23, 2026, §5.2）询问 Whiteley 关于凸单纯多面体边长无穷小刚性的定理能否推广到所有 $1\le k\le d-2$ 的 $k$-面体积。本文对一切维数 $d\ge 4$ 在 $k=d-2$ 处给出完整否定，并在两参数归一化凸双锥族中精确刻画共振参数与柔性维数：当且仅当两边锥高平方均等于 $1/d$ 时，模欧氏运动的非平凡无穷小柔性空间恰有 $d(d-3)/2$ 维；只要一边偏离即恢复刚性。全部 6 条顶层定理已在 Lean~4.36.0 纯 Mathlib 中无条件机检验证。
+\end{abstract}
+
+\section{主定理}
+\begin{theorem}[全维凸双锥精确共振；\texttt{BP.bipyramid\_resonance}, \texttt{BP.convex\_bipyramid}, \texttt{BP.tuned\_witness}]
+设 $d\ge 4$。在超平面 $H=\mathbf{1}^\perp\subset\mathbb{R}^d$ 中取正 $(d-1)$-单纯形 $q_i = e_i - \frac{1}{d}\mathbf{1}$（$1\le i\le d$），在其法向两侧放置锥顶 $h_+ n$ 与 $-h_- n$（$h_+,h_->0$），形成凸单纯双锥，测量全部 $(d-2)$-维面体积。则：
+\begin{enumerate}
+  \item 当 $h_+^2 = h_-^2 = 1/d$ 时，模刚体欧氏运动的非平凡无穷小柔性空间维数精确等于 $\frac{d(d-3)}{2} \ge 2$；特别在 $d=4$ 时给出显式有理 Gram 导数与四环柔性见证（\texttt{BP.rational\_gram\_derivative}, \texttt{BP.rational\_four\_cycle}）。
+  \item 只要 $h_+^2 \neq 1/d$ 或 $h_-^2 \neq 1/d$，该凸双锥即为无穷小体积刚性（柔性维数为 $0$）。
+\end{enumerate}
+\end{theorem}
+\noindent\textit{边界说明：}本反例针对非泛型凸单纯实现（§5.2），不主张共振处存在有限连续等体积路径，亦非泛型闭流形 Conjecture~2 的反例。
+
+\section{Lean 4.36.0 机检与零依赖复验}
+本项目基于 Lean~4.36.0 与纯 Mathlib 完成（16 个证明模块，零 \texttt{sorry}、零自定义公理），顶层声明仅用原生 Lean/Mathlib 常量，传递公理严格为 $\{\texttt{propext},\,\texttt{Classical.choice},\,\texttt{Quot.sound}\}$。导出文件 \texttt{bipyramid-resonance.jsonl}（214,676,146 字节，24,763 条定理，SHA-256 为 \texttt{\scriptsize 5356368b78fdfdf113f952c3773812fd1b9be26ef747a7bd72c4b947ed7ab858}）已封装于跨平台无二进制核包 \texttt{BipyramidResonance-4.36.0-kernel.zip}（33.28~MB），运行 \texttt{python -I -B verify/replay.py --bin /path/to/lean-4.36.0/bin} 即可在空环境下独立复验。
+
+\section*{AI 贡献声明}
+本研究通过人机协作完成。核心数学证明与纯 Mathlib 的 Lean~4 形式化工作\textbf{主要由 AI 系统完成}（GPT-6.3-Astra，经由 Dots 与 Codex）；Gemini~4~Neon（经由 Antigravity）协助完成独立反作弊审计、无二进制跨平台验算包封装、论文排版编辑、中文版编写与仓库整理。人类作者负责选题定向、工作流编排、独立复核及学术规范把关，并对公开发布的全部内容负责。
+\end{document}
